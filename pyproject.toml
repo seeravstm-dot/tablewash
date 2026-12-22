@@ -9,7 +9,7 @@ description = "Turn messy CSV and Excel exports into clean, typed data - and see
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Matvei Karyakin" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = [
     "charset-normalizer>=3.0",
     "openpyxl>=3.1",
