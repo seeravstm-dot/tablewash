@@ -1,0 +1,3 @@
+* text=auto eol=lf
+examples/*.csv -text
+examples/*.xlsx binary
