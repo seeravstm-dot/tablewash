@@ -1,0 +1,6 @@
+﻿Order ID,Order Date,Customer,Amount,Discount,Notes,Notes,
+A-1001,03/14/2024,​Acme Corp,"$1,234.50",10%,rush,,
+A-1002,03/15/2024,Globex,"$980.00",0%,,gift wrap,
+A-1003,03/15/2024,Initech,"($250.00)",12.5%,refund,,
+A-1004,03/21/2024,Umbrella,"$12,400.00",5%,N/A,,
+A-1005,04/02/2024,Hooli,"$75.25",0%,,,

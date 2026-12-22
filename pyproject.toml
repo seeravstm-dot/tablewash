@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tablewash"
+version = "0.1.0"
+description = "Turn messy CSV and Excel exports into clean, typed data - and see exactly what changed."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Matvei Karyakin" }]
+requires-python = ">=3.9"
+dependencies = [
+    "charset-normalizer>=3.0",
+    "openpyxl>=3.1",
+    "rich>=13.0",
+]
+keywords = ["csv", "excel", "data-cleaning", "etl", "cli", "encoding", "data-quality"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+tablewash = "tablewash.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/seeravstm-dot/tablewash"
+Issues = "https://github.com/seeravstm-dot/tablewash/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
