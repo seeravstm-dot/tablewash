@@ -1,0 +1,31 @@
+name: macOS
+
+# macOS runners are scarce on free accounts, so this runs weekly and on demand
+# instead of blocking every push.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest]
+        python: ["3.13"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e ".[dev]"
+      - run: python -m pytest -q
+      - name: Smoke test the CLI on the bundled examples
+        run: |
+          tablewash examples/accounting_export.csv -o -
+          tablewash examples/us_sales.csv --check
+          tablewash examples/inventory.xlsx -f json -o -
+        env:
+          PYTHONIOENCODING: utf-8

@@ -233,6 +233,7 @@ Star the repo to follow along, and open an issue with the ugliest export you hav
 ```bash
 pip install -e ".[dev]"
 pytest                          # 54 tests
+# CI: Linux + Windows on every push (Python 3.10, 3.12, 3.13); macOS weekly and on demand
 python examples/make_examples.py
 ```
 
